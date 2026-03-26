@@ -1,0 +1,413 @@
+/* ===============================
+   FUENTE PERSONALIZADA
+================================ */
+@font-face {
+  font-family: 'GreenEnergy';
+  src: url('fuentes/GreenEnergy.woff2') format('woff2'),
+       url('fuentes/GreenEnergy.woff') format('woff'),
+       url('fuentes/Green_Energy.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ===============================
+   CONTROLES DE TAMAÑO PREVIEW
+   (ajusta SÓLO estos 2 para subir/bajar tamaño)
+================================ */
+:root{
+  /* Ancho del overlay (preview) */
+  --preview-w-min: 560px;
+  --preview-w: 68vw;        /* baja a 62vw si aún la ves grande */
+  --preview-w-max: 900px;
+
+  /* Altura de la imagen dentro del overlay */
+  --preview-img-h-min: 320px;
+  --preview-img-h: 55vh;     /* baja a 50vh si aún la ves grande */
+  --preview-img-h-max: 620px;
+}
+
+/* ===============================
+   BASE / GENERAL
+================================ */
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'GreenEnergy', Arial, sans-serif;
+  background: url('images/FONDOPAGINA.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  font-size: 22px;
+}
+
+/* ===============================
+   HEADER / NAV
+================================ */
+header {
+  display: flex;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 10px 30px;
+}
+
+header .logo img {
+  height: 120px;
+  width: auto;
+  filter: drop-shadow(0 0 8px #0f0);
+  margin-right: 40px;
+}
+
+nav { flex: 1; }
+
+nav ul {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 30px;
+  padding: 10px 20px;
+  transition: color 0.3s;
+  text-transform: uppercase;
+}
+nav ul li a:hover { color: #0f0; }
+
+/* ===============================
+   BANNER
+================================ */
+.banner {
+  text-align: center;
+  padding: 30px 0 10px;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+.banner img {
+  width: 1050px;
+  height: 350px;
+  max-width: 95%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 0 12px #0f0);
+}
+
+/* ===============================
+   TITULOS / SECCIONES
+================================ */
+.categorias, .catalogo {
+  padding: 30px 10px;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+.categorias h2, .catalogo h2 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px #0f0;
+  text-transform: uppercase;
+}
+
+/* ===============================
+   GRID
+================================ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  justify-items: center;
+  padding: 0 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ===============================
+   CARD / ITEM
+================================ */
+.item {
+  background-color: #222;
+  padding: 25px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 300px;
+  box-shadow: 0 0 12px #0f0;
+  position: relative;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+}
+.item:hover {
+  box-shadow:
+    0 0 14px #0f0,
+    0 0 26px rgba(0,255,0,0.5);
+}
+.item img {
+  width: 100%;
+  border: 2px solid #fff;
+  border-radius: 5px;
+  display: block;
+}
+.item p {
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 22px;
+  text-shadow: 0 0 6px #0f0;
+  text-transform: none;
+}
+
+/* ===============================
+   PREVIEW (OVERLAY CON PANEL DERECHA)
+================================ */
+.preview {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: clamp(var(--preview-w-min), var(--preview-w), var(--preview-w-max));
+  transform: translate(-50%, -50%) scale(0.85);
+  opacity: 0;
+
+  background: rgba(0,0,0,0.92);
+  padding: 14px;
+  border-radius: 12px;
+  z-index: 1000;
+
+  pointer-events: none;
+  transition: transform 0.35s ease, opacity 0.35s ease, box-shadow .3s ease;
+  box-shadow: 0 0 16px rgba(0,255,0,0.28);
+  border: 2px solid rgba(0,255,0,0.55);
+}
+.item:hover .preview {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+
+/* Layout interno preview */
+.preview-body{
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+}
+
+/* Lado imagen (izquierda) */
+.preview-left{
+  flex: 1.6;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-left img{
+  width: 100%;
+  max-height: clamp(var(--preview-img-h-min), var(--preview-img-h), var(--preview-img-h-max));
+  object-fit: contain;
+  border-radius: 10px;
+  border: 3px solid #0f0;
+  box-shadow: 0 0 22px rgba(0,255,0,0.5);
+}
+
+/* Panel de información (derecha) */
+.preview-right{
+  flex: 1;
+  min-width: 260px;
+  max-width: 320px;
+  background: rgba(0,0,0,0.55);
+  border: 2px solid #0f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: inset 0 0 12px rgba(0,255,0,0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  max-height: clamp(260px, 58vh, 540px);
+  overflow: auto;
+}
+.preview-title{
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: .5px;
+  text-shadow: 0 0 8px #0f0;
+}
+.price-badge{
+  display: inline-block;
+  font-size: 20px;
+  padding: 6px 10px;
+  border: 2px solid #0f0;
+  border-radius: 10px;
+  background: rgba(0,255,0,0.12);
+  box-shadow: 0 0 10px rgba(0,255,0,0.3);
+}
+.price-badge .currency{
+  font-size: 14px;
+  margin-left: 4px;
+  opacity: .9;
+}
+.preview-desc{
+  margin: 4px 0;
+  line-height: 1.35;
+  color: #e6ffe6;
+}
+.preview-specs{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.preview-specs li{
+  margin: 3px 0;
+  padding-left: 16px;
+  position: relative;
+}
+.preview-specs li::before{
+  content:"•";
+  color:#0f0;
+  position:absolute;
+  left:0;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+footer {
+  background-color: rgba(0, 0, 0, 0.85);
+  text-align: center;
+  padding: 14px;
+  font-size: 18px;
+  color: #aaa;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 1200px){
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px){
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px){
+  .grid { grid-template-columns: 1fr; }
+  .banner img { width: 95%; height: auto; }
+  .preview{
+    width: min(92vw, 560px);
+    padding: 12px;
+  }
+  .preview-body{
+    flex-direction: column;   /* imagen arriba, info abajo en móvil */
+  }
+  .preview-right{
+    max-width: none;
+    min-width: 0;
+    max-height: 42vh;
+  }
+  .preview-left img{ max-height: 38vh; }
+  .preview-title{ font-size: 20px; }
+  .price-badge{ font-size: 18px; }
+}
+/* =========================================================
+   📱 Responsive móvil/tablet SIN afectar escritorio
+   (solo overrides — tus estilos de desktop quedan intactos)
+========================================================= */
+
+/* Tablet: 1024px o menos → 2 columnas, banner fluido */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  /* Banner más flexible */
+  section.banner img {
+    width: 95%;
+    height: auto;
+    transform: none; /* quita el translate del banner en pantallas chicas */
+  }
+
+  /* Navbar un poco más compacto */
+  header nav ul li a {
+    font-size: 22px;
+    padding: 8px 12px;
+  }
+}
+
+/* Móvil: 768px o menos → 1 columna, tipografías y paddings ajustados */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 0 12px;
+  }
+
+  .item {
+    max-width: 100%;
+    padding: 18px;
+  }
+
+  /* Títulos y textos un poco más chicos para que todo respire */
+  .categorias h2, .catalogo h2 {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+  .item p {
+    font-size: 18px;
+  }
+
+  /* Navbar en dos filas si no cabe */
+  header nav ul {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  header nav ul li a {
+    font-size: 18px;
+    padding: 6px 10px;
+  }
+
+  /* 🔎 Preview (overlay) más controlada en móvil */
+  .preview {
+    width: min(92vw, 560px);
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .preview img {
+    width: 90vw;
+    max-width: none;
+    max-height: 70vh;
+    height: auto;
+  }
+}
+
+/* Móviles muy pequeños: 420px o menos */
+@media (max-width: 420px) {
+  .preview {
+    width: 94vw;
+    padding: 10px;
+  }
+  .preview img {
+    width: 92vw;
+    max-height: 60vh;
+  }
+}
+
+/* ===============================
+   🖐️ Soporte tap en móviles
+   - En desktop se mantiene el hover (no se toca)
+   - En móviles, además del hover inexistente, permitimos .show
+=============================== */
+.item.show .preview {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+
+/* Desactivar scroll de fondo cuando la preview está abierta en móvil */
+body.no-scroll {
+  overflow: hidden;
+}

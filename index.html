@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ghettostyle - Tienda Oficial</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<script>
+  (function dispositivos sin hover (táctiles)  (function () {
+    const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    if (!isTouch) return; // En desktop NO cambia nada
+
+    // Cerrar cualquier preview abierta
+    function closeAll() {
+      document.querySelectorAll('.item.show').forEach(card => card.classList.remove('show'));
+      document.body.classList.remove('no-scroll');
+    }
+
+    document.querySelectorAll('.item').forEach(card => {
+      const preview = card.querySelector('.preview');
+      if (!preview) return;
+
+      // Abrir/cerrar al tocar la tarjeta
+      card.addEventListener('click', (e) => {
+        // Si hay otra abierta, ciérrala
+        const alreadyOpen = card.classList.contains('show');
+        closeAll();
+        if (!alreadyOpen) {
+          card.classList.add('show');
+          document.body.classList.add('no-scroll');
+        }
+      });
+    });
+
+    // Cerrar con tecla Escape (por si hay teclado)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAll();
+    });
+
+    // Cerrar tocando fuera del overlay (en un toque extra)
+    document.addEventListener('click', (e) => {
+      const openCard = document.querySelector('.item.show .preview');
+      if (!openCard) return;
+      // Si el click no viene de una .item abierta, cerrar
+      if (!e.target.closest('.item')) closeAll();
+    });
+  })();
+</script>
+<body>
+  <!-- Header / Navbar -->
+  <header>
+    <div class="logo">
+      <img src="images/LOGOghettostyle.png" alt="Logo Ghettostyle">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#inicio">INICIO</a></li>
+        <li><a href="#productos">PRODUCTOS</a></li>
+        <li><a href="#colecciones">COLECCIONES</a></li>
+        <li><a href="#contacto">CONTACTO</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Banner -->
+  <section id="inicio" class="banner">
+    <img src="images/ghetto.png" alt="Ghettostyle banner">
+  </section>
+
+  <!-- COLECCIONES -->
+  <section id="colecciones" class="categorias">
+    <h2>Colecciones</h2>
+
+    <div class="grid">
+      <!-- Camiseta Flames -->
+      <div class="item">
+        <img src="images/Camisaflamas.png" alt="Camiseta Flames">
+        <p>Camiseta Flames</p>
+
+        <div class="preview" aria-hidden="true">
+          <div class="preview-body">
+            <div class="preview-left">
+              <img src="images/Camisaflamas.png" alt="Vista previa Camiseta Flames">
+            </div>
+            <aside class="preview-right">
+              <h3 class="preview-title">Camiseta Flames</h3>
+              <div class="price-badge">80.000 <span class="currency">COP</span></div>
+              <p class="preview-desc">
+                Camiseta de algodón premium con gráfico de llamas. Corte cómodo, cuello reforzado y estampado duradero.
+              </p>
+              <ul class="preview-specs">
+                <li>Algodón 100%</li>
+                <li>Fit: Regular</li>
+                <li>Estampado serigráfico</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sudadera edición almendra -->
+      <div class="item">
+        <img src="images/busoalmendra.png" alt="Sudadera edición almendra">
+        <p>Sudadera edición almendra</p>
+
+        <div class="preview" aria-hidden="true">
+          <div class="preview-body">
+            <div class="preview-left">
+              <img src="images/busoalmendra.png" alt="Vista previa Sudadera edición almendra">
+            </div>
+            <aside class="preview-right">
+              <h3 class="preview-title">Sudadera edición almendra</h3>
+              <div class="price-badge">140.000 <span class="currency">COP</span></div>
+              <p class="preview-desc">
+                Buzo de felpa suave en tono almendra con detalle bordado. Interior perchado, calientico y perfecto para el día a día.
+              </p>
+              <ul class="preview-specs">
+                <li>Algodón / Poliéster</li>
+                <li>Fit: Oversize ligero</li>
+                <li>Puños y basta en rib</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- Camiseta Arte clásico -->
+      <div class="item">
+        <img src="images/CAMISAGRIEGO.png" alt="Camiseta Arte clásico">
+        <p>Camiseta Arte clásico</p>
+
+        <div class="preview" aria-hidden="true">
+          <div class="preview-body">
+            <div class="preview-left">
+              <img src="images/CAMISAGRIEGO.png" alt="Vista previa Camiseta Arte clásico">
+            </div>
+            <aside class="preview-right">
+              <h3 class="preview-title">Camiseta Arte clásico</h3>
+              <div class="price-badge">80.000 <span class="currency">COP</span></div>
+              <p class="preview-desc">
+                Gráfico inspirado en escultura clásica con tipografía manuscrita. Una pieza con actitud para elevar cualquier outfit.
+              </p>
+              <ul class="preview-specs">
+                <li>Algodón 100%</li>
+                <li>Fit: Regular</li>
+                <li>Tacto suave, transpirable</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buso Ghettostyle -->
+      <div class="item">
+        <img src="images/ghettostylenegrobuso.png" alt="Buso negro Ghettostyle">
+        <p>Buso Ghettostyle</p>
+
+        <div class="preview" aria-hidden="true">
+          <div class="preview-body">
+            <div class="preview-left">
+              <img src="images/ghettostylenegrobuso.png" alt="Vista previa Buso Ghettostyle">
+            </div>
+            <aside class="preview-right">
+              <h3 class="preview-title">Buso Ghettostyle</h3>
+              <div class="price-badge">140.000 <span class="currency">COP</span></div>
+              <p class="preview-desc">
+                Buso negro con tipografía Ghetto en verde neón. Minimalista, versátil y con ese glow que nos representa.
+              </p>
+              <ul class="preview-specs">
+                <li>Felpa pesada</li>
+                <li>Fit: Regular</li>
+                <li>Logo en alto contraste</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Catálogo (opcional – mismo patrón) -->
+  <section id="productos" class="catalogo">
+    <h2>Catálogo</h2>
+
+    <div class="grid">
+      <!-- Repite los mismos 4 productos si quieres mostrar en ambas secciones -->
+      <div class="item">
+        <img src="images/busoalmendra.png" alt="Sudadera edición almendra">
+        <p>Sudadera edición almendra</p>
+        <div class="preview" aria-hidden="true">
+          <div class="preview-body">
+            <div class="preview-left">
+              <img src="images/busoalmendra.png" alt="Vista previa Sudadera edición almendra">
+            </div>
+            <aside class="preview-right">
+              <h3 class="preview-title">Sudadera edición almendra</h3>
+              <div class="price-badge">140.000 <span class="currency">COP</span></div>
+              <p class="preview-desc">Buzo de felpa suave con interior perchado y detalle bordado tonal.</p>
+              <ul class="preview-specs">
+                <li>Algodón / Poliéster</li>
+                <li>Fit: Oversize ligero</li>
+                <li>Durable y cómodo</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <div class="item">
+        <img src="images/Camisaflamas.png" alt="Camiseta Flames">
+        <p>Camiseta Flames</p>
+        <div class="preview" aria-hidden="true">
+          <div class="preview-body">
+            <div class="preview-left">
+              <img src="images/Camisaflamas.png" alt="Vista previa Camiseta Flames">
+            </div>
+            <aside class="preview-right">
+              <h3 class="preview-title">Camiseta Flames</h3>
+              <div class="price-badge">80.000 <span class="currency">COP</span></div>
+              <p class="preview-desc">Algodón premium y gráfico de llamas con alta fijación.</p>
+              <ul class="preview-specs">
+                <li>Algodón 100%</li>
+                <li>Fit: Regular</li>
+                <li>Estampado duradero</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <div class="item">
+        <img src="images/CAMISAGRIEGO.png" alt="Camiseta Arte clásico">
+        <p>Camiseta Arte clásico</p>
+        <div class="preview" aria-hidden="true">
+          <div class="preview-body">
+            <div class="preview-left">
+              <img src="images/CAMISAGRIEGO.png" alt="Vista previa Camiseta Arte clásico">
+            </div>
+            <aside class="preview-right">
+              <h3 class="preview-title">Camiseta Arte clásico</h3>
+              <div class="price-badge">80.000 <span class="currency">COP</span></div>
+              <p class="preview-desc">Arte clásico reimaginado en clave urbana. Un básico con identidad.</p>
+              <ul class="preview-specs">
+                <li>Algodón 100%</li>
+                <li>Fit: Regular</li>
+                <li>Suave al tacto</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <div class="item">
+        <img src="images/ghettostylenegrobuso.png" alt="Buso Ghettostyle">
+        <p>Buso Ghettostyle</p>
+        <div class="preview" aria-hidden="true">
+          <div class="preview-body">
+            <div class="preview-left">
+              <img src="images/ghettostylenegrobuso.png" alt="Vista previa Buso Ghettostyle">
+            </div>
+            <aside class="preview-right">
+              <h3 class="preview-title">Buso Ghettostyle</h3>
+              <div class="price-badge">140.000 <span class="currency">COP</span></div>
+              <p class="preview-desc">Minimalista, cómodo y con logo en verde neón.</p>
+              <ul class="preview-specs">
+                <li>Felpa pesada</li>
+                <li>Fit: Regular</li>
+                <li>Acabados de calidad</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer simple -->
+  <footer id="contacto">
+    <p>© 2026 Ghettostyle - Todos los derechos reservados</p>
+    <p>Contáctanos: contacto@ghettostyle.com</p>
+  </footer>
+</body>
+</html>
